@@ -1,0 +1,28 @@
+{
+  "cars": [
+    {
+      "slug": "skoda-kodiaq-sportline-2.0-tsi-204",
+      "brand": "ŠKODA",
+      "model": "Kodiaq",
+      "version": "Sportline",
+      "engine": "2.0 TSI 204KM 4×4",
+      "label": "ŠKODA Kodiaq Sportline 2.0 TSI 204KM 4×4"
+    },
+    {
+      "slug": "vw-tayron-r-line-plus-2.0-tsi-204",
+      "brand": "VOLKSWAGEN",
+      "model": "Tayron",
+      "version": "R-Line Plus",
+      "engine": "2.0 TSI 204KM 4MOTION",
+      "label": "VOLKSWAGEN Tayron R-Line Plus 2.0 TSI 204KM 4MOTION"
+    },
+    {
+      "slug": "skoda-citigo-ambition-1-0-mpi-75",
+      "brand": "Škoda",
+      "model": "Citigo",
+      "version": "Ambition",
+      "engine": "1.0 MPI 75 KM",
+      "label": "Škoda Citigo Ambition 1.0 MPI 75 KM"
+    }
+  ]
+}

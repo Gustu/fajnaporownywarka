@@ -1,0 +1,107 @@
+{
+  "slug": "vw-tayron-r-line-plus-2.0-tsi-204",
+  "brand": "VOLKSWAGEN",
+  "model": "Tayron",
+  "version": "R-Line Plus",
+  "engine": "2.0 TSI 204KM 4MOTION",
+  "year": 2025,
+  "generation": "1. generacja (2024-)",
+  "specs": {
+    "power": "204 KM",
+    "torque": "320 Nm",
+    "accel": "7,3 s",
+    "vmax": "230 km/h",
+    "fuel": "7,9 l/100km",
+    "co2": "179 g/km",
+    "trunk": "850 l",
+    "trunkMax": "1 905 l",
+    "length": "4 792 mm",
+    "width": "1 866 mm",
+    "height": "1 665 mm",
+    "wheelbase": "2 789 mm",
+    "weight": "1 872 kg",
+    "tank": "58 l",
+    "turning": "12,1 m",
+    "drive": "4Motion",
+    "gearbox": "DSG-7",
+    "wheels": "20\"",
+    "seats": "7 (2+3+2)",
+    "warranty": "2 lata",
+    "warLimit": "bez limitu km"
+  },
+  "equipment": {
+    "standard": [
+      "LED Matrix",
+      "ACC",
+      "Side Assist",
+      "Front Assist",
+      "Kamery 360°",
+      "Klimatyzacja 3-strefowa",
+      "Kessy/Keyless",
+      "Elektr. klapa",
+      "8 głośników",
+      "Digital Cockpit",
+      "Podgrzewane fotele",
+      "Skórzana kierownica",
+      "ISOFIX",
+      "DCC Pro (zawieszenie adaptacyjne)",
+      "Head-up Display",
+      "Fotele z masażem",
+      "Infotainment 15\"",
+      "Ambient Plus 30 kolorów",
+      "Asystent IDA",
+      "Park Assist Pro + zdalne parkowanie",
+      "Tapicerka Artvelour"
+    ],
+    "optional": [
+      "Felgi York 20\" czarne (2 980 zł)",
+      "Koło zapasowe (510 zł)",
+      "Pakiet R-Line Black Style (4 270 zł)",
+      "Nadwozie 7-miejscowe (4 350 zł)"
+    ],
+    "highlights": [
+      "DCC Pro (zawieszenie)",
+      "Head-up Display",
+      "Fotele z masażem",
+      "Infotainment 15\"",
+      "Ambient Plus 30 kolorów",
+      "Asystent IDA",
+      "Park Assist Pro + zdalne",
+      "Tapicerka Artvelour"
+    ]
+  },
+  "pricing": {
+    "basePrice": 253200,
+    "asConfigured": 229200,
+    "currency": "PLN"
+  },
+  "analysis": {
+    "pros": [
+      "Tańszy o ~6 700 zł (po rabacie 24 000 zł)",
+      "DCC Pro w standardzie",
+      "Head-up Display",
+      "Masaż foteli",
+      "Felgi 20\"",
+      "Infotainment 15\"",
+      "V-max 230 km/h",
+      "Gwarancja bez limitu km",
+      "Niższe raty leasingowe"
+    ],
+    "cons": [
+      "Mniejszy bagażnik (850 l)",
+      "Wyższe spalanie (7,9)",
+      "Gwarancja tylko 2 lata",
+      "Średnica zawracania 12,1 m",
+      "CO₂ 179 g/km",
+      "Cięższy o ~90 kg"
+    ],
+    "bestFor": "Osoby ceniące komfort, prestiż i bogate wyposażenie standardowe",
+    "competitors": ["Škoda Kodiaq", "Hyundai Santa Fe", "Kia Sorento", "Mazda CX-80"]
+  },
+  "sources": [
+    "https://www.volkswagen.pl/pl/modele/tayron.html",
+    "Oferta dealerska 03.2026"
+  ],
+  "createdAt": "2026-03-14T00:00:00Z",
+  "confidence": 0.95
+}

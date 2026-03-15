@@ -1,0 +1,94 @@
+{
+  "slug": "skoda-kodiaq-sportline-2.0-tsi-204",
+  "brand": "ŠKODA",
+  "model": "Kodiaq",
+  "version": "Sportline",
+  "engine": "2.0 TSI 204KM 4×4",
+  "year": 2025,
+  "generation": "NW (2024-)",
+  "specs": {
+    "power": "204 KM",
+    "torque": "320 Nm",
+    "accel": "7,4 s",
+    "vmax": "226 km/h",
+    "fuel": "7,7 l/100km",
+    "co2": "175 g/km",
+    "trunk": "910 l",
+    "trunkMax": "2 051 l",
+    "length": "4 758 mm",
+    "width": "1 864 mm",
+    "height": "1 678 mm",
+    "wheelbase": "2 789 mm",
+    "weight": "~1 780 kg",
+    "tank": "58 l",
+    "turning": "11,2 m",
+    "drive": "4×4",
+    "gearbox": "DSG-7",
+    "wheels": "19\"",
+    "seats": "7 (2+3+2)",
+    "warranty": "3 lata",
+    "warLimit": "60 tys. km"
+  },
+  "equipment": {
+    "standard": [
+      "LED Matrix",
+      "ACC",
+      "Side Assist",
+      "Front Assist",
+      "Kamery 360°",
+      "Klimatyzacja 3-strefowa",
+      "Kessy/Keyless",
+      "Elektr. klapa",
+      "8 głośników",
+      "Digital Cockpit",
+      "Podgrzewane fotele",
+      "Skórzana kierownica",
+      "ISOFIX"
+    ],
+    "optional": [
+      "Trzeci rząd siedzeń (5 100 zł)",
+      "Pakiet Technology 13\" Basic (5 100 zł)",
+      "Pakiet Assisted Drive Plus (4 300 zł)",
+      "Pakiet rodzinny (2 800 zł)"
+    ],
+    "highlights": [
+      "Nawigacja (w pakiecie)",
+      "Infotainment 13\"",
+      "Pakiet rodzinny",
+      "Szyby Sunset",
+      "Phone Box 2×15W",
+      "Škoda Pro-active services"
+    ]
+  },
+  "pricing": {
+    "basePrice": 243400,
+    "asConfigured": 235900,
+    "currency": "PLN"
+  },
+  "analysis": {
+    "pros": [
+      "Większy bagażnik (910 vs 850 l)",
+      "Niższe spalanie (7,7 vs 7,9)",
+      "Dłuższa gwarancja (3 vs 2 lata)",
+      "Nawigacja + 13\" w pakiecie",
+      "Pakiet rodzinny",
+      "Mniejsza śr. zawracania (11,2 m)",
+      "Lżejszy (~90 kg)"
+    ],
+    "cons": [
+      "Droższa o ~6 700 zł (katalogowo)",
+      "Gwarancja z limitem km (60k)",
+      "Brak DCC w standardzie",
+      "Brak masażu foteli",
+      "Brak HUD w standardzie"
+    ],
+    "bestFor": "Rodziny szukające przestronnego, praktycznego SUV-a z dużym bagażnikiem i niskim spalaniem",
+    "competitors": ["VW Tayron", "Hyundai Santa Fe", "Kia Sorento", "Toyota Highlander"]
+  },
+  "sources": [
+    "https://www.skoda-auto.pl/modele/kodiaq",
+    "Oferta dealerska 03.2026"
+  ],
+  "createdAt": "2026-03-14T00:00:00Z",
+  "confidence": 0.95
+}

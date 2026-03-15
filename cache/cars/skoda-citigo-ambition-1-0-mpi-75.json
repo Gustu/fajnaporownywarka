@@ -1,0 +1,114 @@
+{
+  "slug": "skoda-citigo-ambition-1-0-mpi-75",
+  "brand": "Škoda",
+  "model": "Citigo",
+  "version": "Ambition",
+  "engine": "1.0 MPI 75 KM",
+  "year": 2019,
+  "generation": "Citigo I (facelift, 2017-2020)",
+  "specs": {
+    "power": "75 KM (55 kW) przy 6200 obr/min",
+    "torque": "95 Nm przy 3000-4300 obr/min",
+    "accel": "13,2 s",
+    "vmax": "171 km/h",
+    "fuel": "4,6 l/100km (cykl mieszany WLTP)",
+    "co2": "106 g/km",
+    "trunk": "251 l",
+    "trunkMax": "951 l (po złożeniu tylnej kanapy)",
+    "length": "3563 mm",
+    "width": "1645 mm",
+    "height": "1478 mm",
+    "wheelbase": "2420 mm",
+    "weight": "929 kg",
+    "tank": "35 l",
+    "turning": "9,8 m",
+    "drive": "Przedni (FWD)",
+    "gearbox": "Manualna 5-biegowa",
+    "wheels": "165/70 R14 na felgach 5J x 14",
+    "seats": "4 (homologacyjnie 5)",
+    "warranty": "2 lata bez limitu km",
+    "warLimit": "Bez limitu kilometrów"
+  },
+  "equipment": {
+    "standard": [
+      "ESP z funkcją stabilizacji",
+      "Czołowe poduszki powietrzne kierowcy i pasażera",
+      "Boczne poduszki powietrzne z ochroną głowy",
+      "System ISOFIX na tylnych siedzeniach",
+      "Zdalne sterowanie zamkiem centralnym",
+      "Elektryczne szyby przednie",
+      "Wspomaganie kierownicy",
+      "Fotel kierowcy regulowany na wysokość",
+      "Klimatyzacja manualna",
+      "Radio z głośnikami",
+      "Gniazdo AUX i USB",
+      "Światła do jazdy dziennej LED",
+      "Komputer pokładowy"
+    ],
+    "optional": [
+      "Automatyczna skrzynia ASG",
+      "System City Safe Drive",
+      "Podgrzewane fotele przednie",
+      "Panoramiczne okno dachowe",
+      "Czujniki parkowania tylne",
+      "Felgi aluminiowe 15 cali",
+      "Lakier metaliczny",
+      "Pakiet zimowy"
+    ],
+    "highlights": [
+      "Klimatyzacja i radio w standardzie od wersji Ambition",
+      "Bardzo niskie spalanie - poniżej 5 l/100km w mieście",
+      "Kompaktowe wymiary idealne do miasta (3563 mm długości)",
+      "Platforma dzielona z VW Up! i SEAT Mii"
+    ]
+  },
+  "pricing": {
+    "basePrice": 33590,
+    "asConfigured": 37000,
+    "currency": "PLN"
+  },
+  "analysis": {
+    "pros": [
+      "Bardzo niskie spalanie - średnio 4,6 l/100km w cyklu mieszanym WLTP",
+      "Kompaktowe wymiary (3563 mm) ułatwiające parkowanie w mieście",
+      "Zaskakująco przestronne wnętrze jak na segment A - wygodne 4 osoby",
+      "Niska cena zakupu i eksploatacji - tani w utrzymaniu",
+      "Niezawodny silnik 1.0 MPI - prosta i sprawdzona konstrukcja",
+      "Dobra jakość wykończenia wnętrza jak na segment",
+      "Duży zasięg na jednym zbiorniku (~760 km)"
+    ],
+    "cons": [
+      "Słabe wyciszenie kabiny przy wyższych prędkościach",
+      "Ograniczony komfort zawieszenia na dłuższych trasach",
+      "Bagażnik wykończony surową blachą - łatwo go zarysować",
+      "Sprzęgło wykazuje zużycie już po ok. 100 000 km",
+      "Wcześniejsze zużycie hamulców przy intensywnej jeździe miejskiej",
+      "Brak nowoczesnych systemów multimedialnych (ekran dotykowy tylko opcjonalnie)",
+      "Słaba dynamika - 13,2 s do 100 km/h"
+    ],
+    "bestFor": "Kierowcy szukający taniego, oszczędnego i kompaktowego auta miejskiego. Idealna jako pierwszy samochód, do codziennych dojazdów do pracy w mieście lub jako drugie auto w rodzinie.",
+    "competitors": [
+      "Volkswagen Up! 1.0 MPI 75 KM",
+      "SEAT Mii 1.0 MPI 75 KM",
+      "Fiat Panda 1.0 Hybrid 70 KM",
+      "Hyundai i10 1.0 MPI 67 KM",
+      "Renault Twingo 1.0 SCe 65 KM",
+      "Toyota Aygo 1.0 VVT-i 72 KM",
+      "Kia Picanto 1.0 MPI 67 KM"
+    ]
+  },
+  "sources": [
+    "https://www.autocentrum.pl/dane-techniczne/skoda/citigo/hatchback-5d-facelifting/silnik-benzynowy-1.0-mpi-75km-2017-2019/",
+    "https://www.autocentrum.pl/dane-techniczne/skoda/citigo/hatchback-5d-facelifting/silnik-benzynowy-1.0-mpi-60km-2017-2019/",
+    "https://fleet.com.pl/wiadomosci/skoda-citigo-juz-od-28-990-zl",
+    "https://www.chceauto.pl/skoda-citigo-2019/",
+    "https://kampanie.skoda.pl/cennik/Citigo.pdf",
+    "https://bednarek.com.pl/assets/Cenniki-Modelowe/SKODA/SKODA-Citigo.pdf",
+    "https://motohigh.pl/2025/03/24/skoda-citigo-wady-usterki-opinie/",
+    "https://www.autocentrum.pl/oceny/skoda/citigo/",
+    "https://antymoto.com/test-skoda-citigo/",
+    "https://testhub.pl/test-skoda-citigo-1-0-mpi-75-km-style/"
+  ],
+  "createdAt": "2026-03-15T12:00:00Z",
+  "confidence": 0.85
+}
