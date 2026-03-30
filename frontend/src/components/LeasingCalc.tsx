@@ -3,10 +3,8 @@ import { useState, useMemo } from 'react';
 const fmt = (n: number) => Math.round(n).toLocaleString('pl-PL') + ' zł';
 const fmtD = (n: number) => n.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' zł';
 
-// Generic PMT-based leasing calculator
-// Default rate ~2.5%/year ≈ 0.00208/month (market average)
 const DEFAULT_RATE = 0.00208;
-const GAP_MONTHLY = 150; // Approximate GAP insurance netto/month
+const GAP_MONTHLY = 150;
 
 function calcLeasing(grossPrice: number, downPct: number, residPct: number, months: number) {
   const netPrice = grossPrice / 1.23;
@@ -42,25 +40,24 @@ interface SliderProps {
   color?: string;
 }
 
-function Slider({ label, value, min, max, step, unit, onChange, color = '#4d8aff' }: SliderProps) {
+function Slider({ label, value, min, max, step, unit, onChange, color = 'var(--color-teal-700)' }: SliderProps) {
   const pct = ((value - min) / (max - min)) * 100;
   return (
-    <div style={{ marginBottom: 14 }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 4 }}>
-        <span style={{ fontSize: 12, color: '#8090a8' }}>{label}</span>
-        <span style={{ fontSize: 14, fontWeight: 700, color: '#e0e6f0', fontVariantNumeric: 'tabular-nums' }}>
+    <div className="mb-4">
+      <div className="flex justify-between mb-1">
+        <span className="text-[13px] text-sand-500 font-medium">{label}</span>
+        <span className="text-sm font-bold text-sand-700 tabular-nums font-mono">
           {value}{unit}
         </span>
       </div>
       <input type="range" min={min} max={max} step={step} value={value}
         onChange={e => onChange(Number(e.target.value))}
+        className="w-full"
         style={{
-          width: '100%', height: 5, appearance: 'none',
-          background: `linear-gradient(to right, ${color} ${pct}%, #2a3040 ${pct}%)`,
-          borderRadius: 3, outline: 'none', cursor: 'pointer',
+          background: `linear-gradient(to right, ${color} ${pct}%, var(--color-sand-200) ${pct}%)`,
         }}
       />
-      <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 10, color: '#3a4558', marginTop: 2 }}>
+      <div className="flex justify-between text-[10px] text-sand-400 mt-0.5">
         <span>{min}{unit}</span><span>{max}{unit}</span>
       </div>
     </div>
@@ -75,7 +72,7 @@ interface LeasingCalcProps {
   color?: string;
 }
 
-export default function LeasingCalc({ brand, model, version, grossPrice, color = '#4d8aff' }: LeasingCalcProps) {
+export default function LeasingCalc({ brand, model, version, grossPrice, color = 'var(--color-teal-700)' }: LeasingCalcProps) {
   const [downPct, setDownPct] = useState(30);
   const [residPct, setResidPct] = useState(20);
   const [months, setMonths] = useState(36);
@@ -86,18 +83,14 @@ export default function LeasingCalc({ brand, model, version, grossPrice, color =
   );
 
   return (
-    <div style={{
-      background: 'rgba(255,255,255,0.02)',
-      border: '1px solid rgba(255,255,255,0.06)',
-      borderRadius: 14, padding: '16px 18px',
-    }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 }}>
+    <div className="bg-white border border-sand-300 rounded-2xl p-5 shadow-sm">
+      <div className="flex justify-between items-center mb-4">
         <div>
-          <span style={{ fontWeight: 800, color, fontSize: 15 }}>{brand}</span>
-          <span style={{ color: '#8090a8', fontSize: 14, marginLeft: 5 }}>{model}</span>
-          <span style={{ color: '#505868', fontSize: 12, marginLeft: 5 }}>{version}</span>
+          <span className="font-extrabold text-[15px]" style={{ color }}>{brand}</span>
+          <span className="text-sand-600 text-sm ml-1">{model}</span>
+          <span className="text-sand-500 text-xs ml-1">{version}</span>
         </div>
-        <div style={{ fontSize: 12, color: '#505868', background: 'rgba(255,255,255,0.04)', padding: '3px 10px', borderRadius: 6 }}>
+        <div className="text-xs text-sand-500 bg-sand-100 px-2.5 py-1 rounded-md font-mono font-medium">
           netto: {fmt(calc.netPrice)}
         </div>
       </div>
@@ -107,8 +100,8 @@ export default function LeasingCalc({ brand, model, version, grossPrice, color =
       <Slider label="Liczba rat" value={months} min={24} max={60} step={1} unit=" mies." onChange={setMonths} color={color} />
 
       {/* Results */}
-      <div style={{ background: 'rgba(0,0,0,0.2)', borderRadius: 12, padding: '14px 16px', marginTop: 4 }}>
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10, marginBottom: 12 }}>
+      <div className="bg-sand-100 rounded-xl p-4 mt-1 border border-sand-200">
+        <div className="grid grid-cols-2 gap-3 mb-3.5">
           {[
             { label: 'Wpłata (brutto)', val: fmt(calc.downGross) },
             { label: 'Wykup (brutto)', val: fmt(calc.residGross) },
@@ -116,33 +109,27 @@ export default function LeasingCalc({ brand, model, version, grossPrice, color =
             { label: 'Suma opłat', val: calc.sumPct.toFixed(1) + '%' },
           ].map((r, i) => (
             <div key={i}>
-              <div style={{ fontSize: 10, color: '#505868', marginBottom: 1 }}>{r.label}</div>
-              <div style={{ fontSize: 13, color: '#b0b8c8', fontWeight: 500, fontVariantNumeric: 'tabular-nums' }}>{r.val}</div>
+              <div className="text-[10px] text-sand-400 mb-0.5 font-mono uppercase">{r.label}</div>
+              <div className="text-sm text-sand-600 font-semibold tabular-nums">{r.val}</div>
             </div>
           ))}
         </div>
 
-        <div style={{
-          borderTop: `1px solid ${color}25`, paddingTop: 10,
-          display: 'flex', justifyContent: 'space-between', alignItems: 'baseline',
-        }}>
+        <div className="border-t border-sand-300 pt-3 flex justify-between items-baseline">
           <div>
-            <div style={{ fontSize: 11, color: '#6878a0' }}>Rata miesięczna</div>
-            <div style={{ fontSize: 10, color: '#505868' }}>(szacunkowa)</div>
+            <div className="text-xs text-sand-500 font-semibold">Rata miesięczna</div>
+            <div className="text-[10px] text-sand-400">(szacunkowa)</div>
           </div>
-          <div style={{ textAlign: 'right' }}>
-            <div style={{ fontSize: 24, fontWeight: 800, color, fontVariantNumeric: 'tabular-nums' }}>
+          <div className="text-right">
+            <div className="text-[26px] font-extrabold tabular-nums" style={{ color }}>
               {fmtD(calc.monthlyGross)}
             </div>
-            <div style={{ fontSize: 11, color: '#505868' }}>({fmtD(calc.monthlyNet)} netto)</div>
+            <div className="text-[11px] text-sand-500 font-mono">({fmtD(calc.monthlyNet)} netto)</div>
           </div>
         </div>
       </div>
 
-      <div style={{
-        marginTop: 10, fontSize: 10, color: '#3a4558', lineHeight: 1.5,
-        padding: '6px 0',
-      }}>
+      <div className="mt-3 text-[11px] text-sand-400 leading-relaxed">
         Kalkulator szacunkowy (stopa ~2,5%/rok + GAP ~150 zł/mies. netto). Rzeczywiste raty zależą od leasingodawcy.
       </div>
     </div>

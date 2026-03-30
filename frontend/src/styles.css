@@ -1,58 +1,151 @@
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+@import "tailwindcss";
+
+@theme {
+  --color-sand-50: #FAFAF7;
+  --color-sand-100: #F5F3EE;
+  --color-sand-200: #F0EDE6;
+  --color-sand-300: #E8E5DC;
+  --color-sand-400: #B5B5AE;
+  --color-sand-500: #8A8A85;
+  --color-sand-600: #4A4A48;
+  --color-sand-700: #1A1A1A;
+
+  --color-teal-600: #095A49;
+  --color-teal-700: #0C6B58;
+  --color-teal-500: #1A9B7E;
+  --color-teal-100: #E8F5F0;
+  --color-teal-50: #F2FAF7;
+
+  --color-amber-600: #D4940A;
+  --color-amber-100: #FBF3E0;
+
+  --color-rose-600: #C4442A;
+  --color-rose-100: #FDF0ED;
+
+  --color-forest-600: #2A7D5F;
+  --color-forest-100: #EDF8F3;
+
+  --color-ocean-600: #2563EB;
+  --color-ocean-100: #EFF4FF;
+
+  --font-display: 'Instrument Serif', Georgia, serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
 }
 
-body {
-  background: #0d1117;
-  color: #e0e6f0;
-  font-family: 'DM Sans', 'Segoe UI', system-ui, sans-serif;
-  min-height: 100vh;
-  -webkit-font-smoothing: antialiased;
+@layer base {
+  body {
+    font-family: var(--font-body);
+    background: var(--color-sand-50);
+    color: var(--color-sand-700);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Range inputs */
+  input[type='range'] {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 6px;
+    border-radius: 3px;
+    outline: none;
+    cursor: pointer;
+  }
+
+  input[type='range']::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--color-teal-700);
+    border: 3px solid white;
+    cursor: pointer;
+    box-shadow: 0 1px 4px rgba(12, 107, 88, 0.3);
+    transition: transform 0.15s ease;
+  }
+
+  input[type='range']::-webkit-slider-thumb:hover {
+    transform: scale(1.15);
+  }
+
+  input[type='range']::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--color-teal-700);
+    border: 3px solid white;
+    cursor: pointer;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--color-sand-300); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--color-sand-400); }
+
+  ::selection {
+    background: var(--color-teal-100);
+    color: var(--color-teal-700);
+  }
 }
 
-input[type='range']::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  background: #4d8aff;
-  border: 2px solid #0d1117;
-  cursor: pointer;
-  box-shadow: 0 0 6px rgba(77, 138, 255, 0.3);
+/* Animations — in utilities layer so they work with class names */
+@utility animate-fadeUp {
+  animation: fadeUp 0.4s ease both;
 }
 
-input[type='range']::-moz-range-thumb {
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  background: #4d8aff;
-  border: 2px solid #0d1117;
-  cursor: pointer;
+@utility animate-slideDown {
+  animation: slideDown 0.15s ease both;
+}
+
+@utility animate-pulse-custom {
+  animation: pulse 1s infinite;
+}
+
+@utility delay-1 {
+  animation-delay: 0.05s;
+}
+
+@utility delay-2 {
+  animation-delay: 0.1s;
+}
+
+@utility delay-3 {
+  animation-delay: 0.15s;
+}
+
+@utility delay-4 {
+  animation-delay: 0.2s;
+}
+
+@utility delay-5 {
+  animation-delay: 0.25s;
+}
+
+@utility delay-6 {
+  animation-delay: 0.3s;
+}
+
+@utility delay-7 {
+  animation-delay: 0.35s;
 }
 
 @keyframes fadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes pulse {
   0%, 100% { opacity: 0.4; }
   50% { opacity: 1; }
-}
-
-@keyframes spin {
-  to { transform: rotate(360deg); }
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
 }

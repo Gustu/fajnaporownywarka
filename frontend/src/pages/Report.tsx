@@ -23,8 +23,8 @@ export default function Report() {
 
   if (!car) {
     return (
-      <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-        <div style={{ animation: 'pulse 1s infinite', color: '#4d8aff' }}>Ładowanie raportu...</div>
+      <div className="min-h-screen flex items-center justify-center bg-sand-50">
+        <div className="animate-pulse-custom text-teal-700 font-body">Ładowanie raportu...</div>
       </div>
     );
   }
@@ -61,29 +61,26 @@ export default function Report() {
   ];
 
   return (
-    <div style={{ minHeight: '100vh', background: '#0d1117', color: '#e0e6f0', paddingBottom: 40 }}>
+    <div className="min-h-screen bg-sand-50 text-sand-700 pb-10">
       {/* Header */}
-      <div style={{
-        background: 'linear-gradient(135deg, #0d1117, #141d2b, #0d1117)',
-        borderBottom: '1px solid rgba(255,255,255,0.06)',
-        padding: '16px',
-      }}>
-        <div style={{ maxWidth: 640, margin: '0 auto' }}>
-          <Link to="/" style={{ fontSize: 12, color: '#4d8aff', marginBottom: 10, display: 'inline-block' }}>
-            ← fajnaporownywarka.pl
+      <div className="bg-white border-b border-sand-300 px-4 pt-4 pb-5">
+        <div className="max-w-[640px] mx-auto">
+          <Link to="/" className="text-xs text-teal-700 mb-3 inline-flex items-center gap-1 font-semibold hover:text-teal-600">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+              <path d="M8 3L4 7L8 11" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+            </svg>
+            fajnaporownywarka.pl
           </Link>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end' }}>
+          <div className="flex justify-between items-end">
             <div>
-              <div style={{ fontWeight: 800, fontSize: 22, color: '#e0e6f0' }}>
-                {car.brand} {car.model}
+              <div className="font-display text-[26px] text-sand-700">
+                {car.brand} <span className="italic">{car.model}</span>
               </div>
-              <div style={{ fontSize: 14, color: '#6878a0' }}>
-                {car.version} · {car.engine}
-              </div>
+              <div className="text-sm text-sand-500 mt-0.5">{car.version} · {car.engine}</div>
             </div>
-            <div style={{ textAlign: 'right' }}>
-              <div style={{ fontSize: 10, color: '#505868' }}>od</div>
-              <div style={{ fontSize: 20, fontWeight: 800, color: '#78c850' }}>
+            <div className="text-right">
+              <div className="text-[10px] text-sand-400 font-mono uppercase">od</div>
+              <div className="text-[22px] font-extrabold text-teal-700">
                 {fmt(car.pricing.asConfigured || car.pricing.basePrice)}
               </div>
             </div>
@@ -92,70 +89,53 @@ export default function Report() {
       </div>
 
       {/* Tabs */}
-      <div style={{
-        display: 'flex', justifyContent: 'center', gap: 2, padding: '10px 6px',
-        position: 'sticky', top: 0, background: '#0d1117', zIndex: 10,
-        borderBottom: '1px solid rgba(255,255,255,0.04)',
-      }}>
+      <div className="flex justify-center gap-0.5 px-1.5 py-2.5 sticky top-0 bg-sand-50 z-10 border-b border-sand-200">
         {tabs.map(t => (
-          <button key={t.id} onClick={() => setTab(t.id)} style={{
-            padding: '7px 13px', borderRadius: 7, border: 'none',
-            background: tab === t.id ? 'rgba(77,138,255,0.14)' : 'transparent',
-            color: tab === t.id ? '#4d8aff' : '#6878a0',
-            fontWeight: tab === t.id ? 700 : 500, fontSize: 13,
-            cursor: 'pointer', fontFamily: 'inherit',
-          }}>{t.l}</button>
+          <button key={t.id} onClick={() => setTab(t.id)}
+            className={`px-4 py-2 rounded-lg border-none text-[13px] cursor-pointer font-body transition-all ${
+              tab === t.id
+                ? 'bg-teal-700 text-white font-bold'
+                : 'text-sand-500 font-medium hover:bg-sand-200'
+            }`}
+          >{t.l}</button>
         ))}
       </div>
 
-      <div style={{ maxWidth: 640, margin: '0 auto', padding: '0 14px' }}>
+      <div className="max-w-[640px] mx-auto px-4">
         {/* Overview */}
         {tab === 'overview' && (
-          <div style={{ animation: 'fadeUp 0.3s ease' }}>
+          <div className="animate-fadeUp">
             {/* Price card */}
-            <div style={{
-              marginTop: 16, padding: '16px',
-              background: 'rgba(120,200,80,0.06)',
-              border: '1px solid rgba(120,200,80,0.15)',
-              borderRadius: 14,
-            }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 8 }}>
-                <span style={{ fontSize: 12, color: '#6878a0' }}>Cena katalogowa</span>
-                <span style={{ fontSize: 14, color: '#8090a8' }}>{fmt(car.pricing.basePrice)}</span>
+            <div className="mt-4 p-4 bg-white border border-sand-300 rounded-2xl shadow-sm">
+              <div className="flex justify-between mb-2.5">
+                <span className="text-[13px] text-sand-500">Cena katalogowa</span>
+                <span className="text-sm text-sand-600">{fmt(car.pricing.basePrice)}</span>
               </div>
               {car.pricing.asConfigured && car.pricing.asConfigured !== car.pricing.basePrice && (
-                <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                  <span style={{ fontSize: 12, color: '#78c850', fontWeight: 600 }}>Z konfiguracją</span>
-                  <span style={{ fontSize: 18, fontWeight: 800 }}>{fmt(car.pricing.asConfigured)}</span>
+                <div className="flex justify-between items-baseline border-t border-sand-200 pt-2.5">
+                  <span className="text-[13px] text-teal-700 font-bold">Z konfiguracją</span>
+                  <span className="text-xl font-extrabold text-sand-700">{fmt(car.pricing.asConfigured)}</span>
                 </div>
               )}
             </div>
 
             {/* Best for */}
-            <div style={{
-              marginTop: 12, padding: '14px 16px', borderRadius: 12,
-              background: 'rgba(77,138,255,0.06)', border: '1px solid rgba(77,138,255,0.12)',
-            }}>
-              <div style={{ fontSize: 10, color: '#4d8aff', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: 4 }}>
-                Dla kogo
-              </div>
-              <div style={{ fontSize: 13, color: '#b0b8c8', lineHeight: 1.5 }}>{car.analysis.bestFor}</div>
+            <div className="mt-3 px-4 py-3.5 rounded-xl bg-teal-100 border border-teal-700/20">
+              <div className="text-[10px] text-teal-700 font-extrabold uppercase tracking-widest mb-1 font-mono">Dla kogo</div>
+              <div className="text-sm text-sand-600 leading-relaxed">{car.analysis.bestFor}</div>
             </div>
 
             {/* Pros / Cons */}
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10, marginTop: 12 }}>
+            <div className="grid grid-cols-2 gap-2.5 mt-3">
               {[
-                { items: car.analysis.pros, tc: '#78c850', lbl: 'Zalety', s: '✓' },
-                { items: car.analysis.cons, tc: '#e05050', lbl: 'Wady', s: '✗' },
-              ].map(({ items, tc, lbl, s }) => (
-                <div key={lbl} style={{
-                  padding: '12px 14px', borderRadius: 12,
-                  background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.05)',
-                }}>
-                  <div style={{ fontSize: 10, textTransform: 'uppercase', letterSpacing: '0.1em', color: tc, fontWeight: 700, marginBottom: 8 }}>{lbl}</div>
+                { items: car.analysis.pros, color: 'forest', lbl: 'Zalety', s: '✓' },
+                { items: car.analysis.cons, color: 'rose', lbl: 'Wady', s: '✗' },
+              ].map(({ items, color, lbl, s }) => (
+                <div key={lbl} className={`p-3.5 rounded-xl bg-${color}-100 border border-sand-200`}>
+                  <div className={`text-[10px] uppercase tracking-widest text-${color}-600 font-extrabold mb-2 font-mono`}>{lbl}</div>
                   {items.map((p, i) => (
-                    <div key={i} style={{ fontSize: 12, color: '#b0b8c8', padding: '2px 0', lineHeight: 1.4, display: 'flex', gap: 4 }}>
-                      <span style={{ color: tc, flexShrink: 0 }}>{s}</span>{p}
+                    <div key={i} className="text-xs text-sand-600 py-0.5 leading-snug flex gap-1">
+                      <span className={`text-${color}-600 shrink-0 font-bold`}>{s}</span>{p}
                     </div>
                   ))}
                 </div>
@@ -163,22 +143,19 @@ export default function Report() {
             </div>
 
             {/* Competitors */}
-            <div style={{ marginTop: 12, padding: '12px 14px', borderRadius: 12, background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.05)' }}>
-              <div style={{ fontSize: 10, fontWeight: 700, color: '#6878a0', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: 6 }}>Konkurenci</div>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4 }}>
+            <div className="mt-3 p-3.5 rounded-xl bg-white border border-sand-300">
+              <div className="text-[10px] font-extrabold text-sand-400 uppercase tracking-widest mb-2 font-mono">Konkurenci</div>
+              <div className="flex flex-wrap gap-1.5">
                 {car.analysis.competitors.map(c => (
-                  <span key={c} style={{
-                    fontSize: 11, padding: '3px 9px', borderRadius: 6,
-                    background: 'rgba(255,255,255,0.04)', color: '#8090a8',
-                    border: '1px solid rgba(255,255,255,0.06)',
-                  }}>{c}</span>
+                  <span key={c} className="text-xs px-2.5 py-1 rounded-md bg-sand-100 text-sand-600 border border-sand-300 font-medium">
+                    {c}
+                  </span>
                 ))}
               </div>
             </div>
 
-            {/* Sources */}
             {car.sources.length > 0 && (
-              <div style={{ marginTop: 10, fontSize: 10, color: '#3a4558' }}>
+              <div className="mt-3 text-[11px] text-sand-400 leading-relaxed">
                 Źródła: {car.sources.join(' · ')}
               </div>
             )}
@@ -187,19 +164,12 @@ export default function Report() {
 
         {/* Specs */}
         {tab === 'specs' && (
-          <div style={{ animation: 'fadeUp 0.3s ease' }}>
-            <div style={{
-              marginTop: 16, background: 'rgba(255,255,255,0.02)',
-              borderRadius: 14, border: '1px solid rgba(255,255,255,0.05)', overflow: 'hidden',
-            }}>
+          <div className="animate-fadeUp">
+            <div className="mt-4 bg-white rounded-2xl border border-sand-300 overflow-hidden shadow-sm">
               {specRows.map((row, i) => (
-                <div key={i} style={{
-                  display: 'flex', justifyContent: 'space-between', padding: '10px 16px',
-                  borderBottom: '1px solid rgba(255,255,255,0.04)',
-                  fontSize: 13,
-                }}>
-                  <span style={{ color: '#6878a0', fontWeight: 600 }}>{row.l}</span>
-                  <span style={{ color: '#e0e6f0', fontWeight: 500, fontVariantNumeric: 'tabular-nums' }}>{row.v}</span>
+                <div key={i} className={`flex justify-between px-4 py-3 text-[13px] border-b border-sand-200 last:border-none ${i % 2 === 1 ? 'bg-sand-100' : ''}`}>
+                  <span className="text-sand-500 font-semibold">{row.l}</span>
+                  <span className="text-sand-700 font-medium tabular-nums">{row.v}</span>
                 </div>
               ))}
             </div>
@@ -208,21 +178,17 @@ export default function Report() {
 
         {/* Equipment */}
         {tab === 'equip' && (
-          <div style={{ animation: 'fadeUp 0.3s ease' }}>
+          <div className="animate-fadeUp">
             {[
-              { items: car.equipment.highlights, title: 'Wyróżniki', bg: 'rgba(77,138,255,0.06)', bc: 'rgba(77,138,255,0.12)', tc: '#4d8aff' },
-              { items: car.equipment.standard, title: 'Wyposażenie standardowe', bg: 'rgba(255,255,255,0.02)', bc: 'rgba(255,255,255,0.05)', tc: '#6878a0' },
-              { items: car.equipment.optional, title: 'Opcje', bg: 'rgba(255,255,255,0.02)', bc: 'rgba(255,255,255,0.05)', tc: '#505868' },
-            ].map(({ items, title, bg, bc, tc }) => (
-              <div key={title} style={{ marginTop: 14, padding: '12px 14px', borderRadius: 12, background: bg, border: `1px solid ${bc}` }}>
-                <div style={{ fontSize: 10, fontWeight: 700, color: tc, marginBottom: 6, textTransform: 'uppercase', letterSpacing: '0.1em' }}>{title}</div>
-                <div style={{ display: 'flex', flexWrap: 'wrap' }}>
+              { items: car.equipment.highlights, title: 'Wyróżniki', containerClass: 'bg-teal-100 border-teal-700/20', titleClass: 'text-teal-700', chipClass: 'bg-teal-50 text-teal-700 border-teal-700/15' },
+              { items: car.equipment.standard, title: 'Wyposażenie standardowe', containerClass: 'bg-white border-sand-300', titleClass: 'text-sand-500', chipClass: 'bg-sand-100 text-sand-600 border-sand-200' },
+              { items: car.equipment.optional, title: 'Opcje', containerClass: 'bg-white border-sand-300', titleClass: 'text-sand-400', chipClass: 'bg-sand-200 text-sand-500 border-sand-300' },
+            ].map(({ items, title, containerClass, titleClass, chipClass }) => (
+              <div key={title} className={`mt-3.5 p-3.5 rounded-xl border ${containerClass}`}>
+                <div className={`text-[10px] font-extrabold uppercase tracking-widest mb-2 font-mono ${titleClass}`}>{title}</div>
+                <div className="flex flex-wrap gap-1">
                   {items.map(t => (
-                    <span key={t} style={{
-                      display: 'inline-block', fontSize: 11, padding: '3px 9px', borderRadius: 6,
-                      margin: '2px 3px', background: 'rgba(255,255,255,0.04)', color: '#8090a8',
-                      border: '1px solid rgba(255,255,255,0.06)',
-                    }}>{t}</span>
+                    <span key={t} className={`text-xs px-2.5 py-1 rounded-md border font-medium ${chipClass}`}>{t}</span>
                   ))}
                 </div>
               </div>
@@ -232,7 +198,7 @@ export default function Report() {
 
         {/* Leasing */}
         {tab === 'leasing' && (
-          <div style={{ animation: 'fadeUp 0.3s ease', marginTop: 16 }}>
+          <div className="animate-fadeUp mt-4">
             <LeasingCalc
               brand={car.brand}
               model={car.model}
@@ -244,25 +210,15 @@ export default function Report() {
 
         {/* Compare CTA */}
         {otherCars.length > 0 && (
-          <div style={{ marginTop: 24 }}>
-            <div style={{
-              fontFamily: "'Space Mono', monospace",
-              fontSize: 10, textTransform: 'uppercase', letterSpacing: '0.15em',
-              color: '#3a4558', fontWeight: 700, marginBottom: 10,
-            }}>
+          <div className="mt-7">
+            <div className="text-[10px] uppercase tracking-widest text-sand-400 font-bold mb-2.5 font-mono">
               Porównaj z innym autem
             </div>
             {otherCars.map(other => (
               <button
                 key={other.slug}
                 onClick={() => navigate(`/porownaj/${slug}/${other.slug}`)}
-                style={{
-                  display: 'block', width: '100%', padding: '12px 16px', marginBottom: 6,
-                  background: 'linear-gradient(135deg, rgba(77,138,255,0.06), rgba(120,200,80,0.06))',
-                  border: '1px solid rgba(77,138,255,0.12)',
-                  borderRadius: 12, cursor: 'pointer', fontFamily: 'inherit',
-                  color: '#4d8aff', fontWeight: 600, fontSize: 13, textAlign: 'center',
-                }}
+                className="block w-full py-3.5 px-4 mb-1.5 bg-teal-100 border border-teal-700/20 rounded-xl cursor-pointer font-body text-teal-700 font-bold text-sm text-center hover:bg-teal-100/70 transition-colors"
               >
                 vs {other.label}
               </button>
@@ -271,16 +227,10 @@ export default function Report() {
         )}
 
         {/* Share */}
-        <div style={{ marginTop: 20, textAlign: 'center' }}>
+        <div className="mt-6 text-center">
           <button
-            onClick={() => {
-              navigator.clipboard.writeText(window.location.href);
-            }}
-            style={{
-              background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.1)',
-              borderRadius: 10, color: '#6878a0', fontSize: 12, padding: '8px 20px',
-              cursor: 'pointer', fontFamily: 'inherit',
-            }}
+            onClick={() => navigator.clipboard.writeText(window.location.href)}
+            className="bg-white border border-sand-300 rounded-xl text-sand-500 text-xs px-6 py-2.5 cursor-pointer font-body font-semibold hover:border-teal-700 transition-colors"
           >
             Skopiuj link do raportu
           </button>

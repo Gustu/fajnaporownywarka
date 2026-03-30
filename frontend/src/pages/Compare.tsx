@@ -40,11 +40,9 @@ const CRITERIA = [
   { id: 'leasing', label: 'Leasing', icon: '📊', dw: 4 },
 ];
 
-// Simple auto-scoring based on specs comparison
 function autoScore(car1: CarReport, car2: CarReport) {
   const p1 = car1.pricing.asConfigured || car1.pricing.basePrice;
   const p2 = car2.pricing.asConfigured || car2.pricing.basePrice;
-
   const parseNum = (s: string) => parseFloat(s.replace(/[^\d,.-]/g, '').replace(',', '.')) || 0;
 
   return {
@@ -75,7 +73,6 @@ export default function Compare() {
     Object.fromEntries(CRITERIA.map(c => [c.id, c.dw]))
   );
 
-  // Parse slugs from URL
   const slug1 = params.slug1 || '';
   const slug2 = params.slug2 || '';
 
@@ -93,14 +90,16 @@ export default function Compare() {
 
   if (!cars || !scores) {
     return (
-      <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-        <div style={{ animation: 'pulse 1s infinite', color: '#4d8aff' }}>Ładowanie porównania...</div>
+      <div className="min-h-screen flex items-center justify-center bg-sand-50">
+        <div className="animate-pulse-custom text-teal-700 font-body">Ładowanie porównania...</div>
       </div>
     );
   }
 
   const [car1, car2] = cars;
-  const colors = ['#78c850', '#4d8aff'];
+  const carColors = ['text-forest-600', 'text-ocean-600'];
+  const carBgs = ['bg-forest-100', 'bg-ocean-100'];
+  const carColorHex = ['#2A7D5F', '#2563EB'];
 
   const score = (carIdx: 0 | 1) => {
     const s = carIdx === 0 ? scores.car1 : scores.car2;
@@ -124,81 +123,69 @@ export default function Compare() {
   ];
 
   return (
-    <div style={{ minHeight: '100vh', background: '#0d1117', color: '#e0e6f0', paddingBottom: 40 }}>
+    <div className="min-h-screen bg-sand-50 text-sand-700 pb-10">
       {/* Header */}
-      <div style={{
-        background: 'linear-gradient(135deg, #0d1117, #141d2b, #0d1117)',
-        borderBottom: '1px solid rgba(255,255,255,0.06)',
-        padding: '16px',
-      }}>
-        <div style={{ maxWidth: 640, margin: '0 auto' }}>
-          <Link to="/" style={{ fontSize: 12, color: '#4d8aff', marginBottom: 10, display: 'inline-block' }}>
-            ← fajnaporownywarka.pl
+      <div className="bg-white border-b border-sand-300 px-4 pt-4 pb-5">
+        <div className="max-w-[640px] mx-auto">
+          <Link to="/" className="text-xs text-teal-700 mb-3 inline-flex items-center gap-1 font-semibold hover:text-teal-600">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+              <path d="M8 3L4 7L8 11" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+            </svg>
+            fajnaporownywarka.pl
           </Link>
-          <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 14, flexWrap: 'wrap' }}>
-            <div style={{ textAlign: 'right' }}>
-              <div style={{ fontWeight: 800, fontSize: 18, color: colors[0] }}>{car1.brand}</div>
-              <div style={{ fontSize: 12, color: '#6878a0' }}>{car1.model} {car1.version}</div>
+          <div className="flex justify-center items-center gap-4 flex-wrap">
+            <div className="text-right">
+              <div className={`font-display text-xl ${carColors[0]}`}>{car1.brand} <span className="italic">{car1.model}</span></div>
+              <div className="text-xs text-sand-500">{car1.version}</div>
             </div>
-            <div style={{
-              width: 40, height: 40, borderRadius: '50%',
-              background: `linear-gradient(135deg, ${colors[0]}, ${colors[1]})`,
-              display: 'flex', alignItems: 'center', justifyContent: 'center',
-              fontWeight: 900, fontSize: 13, color: '#fff', flexShrink: 0,
-            }}>VS</div>
-            <div style={{ textAlign: 'left' }}>
-              <div style={{ fontWeight: 800, fontSize: 18, color: colors[1] }}>{car2.brand}</div>
-              <div style={{ fontSize: 12, color: '#6878a0' }}>{car2.model} {car2.version}</div>
+            <div className="w-10 h-10 rounded-full bg-sand-200 flex items-center justify-center font-black text-xs text-sand-500 shrink-0 border-2 border-sand-300 font-mono">
+              VS
+            </div>
+            <div className="text-left">
+              <div className={`font-display text-xl ${carColors[1]}`}>{car2.brand} <span className="italic">{car2.model}</span></div>
+              <div className="text-xs text-sand-500">{car2.version}</div>
             </div>
           </div>
-          <div style={{ fontFamily: "'Space Mono', monospace", fontSize: 11, color: '#3a4558', marginTop: 6, textAlign: 'center' }}>
+          <div className="font-mono text-[11px] text-sand-400 mt-1.5 text-center">
             {car1.engine} vs {car2.engine}
           </div>
         </div>
       </div>
 
       {/* Tabs */}
-      <div style={{
-        display: 'flex', justifyContent: 'center', gap: 2, padding: '10px 6px',
-        position: 'sticky', top: 0, background: '#0d1117', zIndex: 10,
-        borderBottom: '1px solid rgba(255,255,255,0.04)', overflowX: 'auto',
-      }}>
+      <div className="flex justify-center gap-0.5 px-1.5 py-2.5 sticky top-0 bg-sand-50 z-10 border-b border-sand-200 overflow-x-auto">
         {tabs.map(t => (
-          <button key={t.id} onClick={() => setTab(t.id)} style={{
-            padding: '7px 13px', borderRadius: 7, border: 'none',
-            background: tab === t.id ? 'rgba(77,138,255,0.14)' : 'transparent',
-            color: tab === t.id ? '#4d8aff' : '#6878a0',
-            fontWeight: tab === t.id ? 700 : 500, fontSize: 13,
-            cursor: 'pointer', fontFamily: 'inherit', whiteSpace: 'nowrap',
-          }}>{t.l}</button>
+          <button key={t.id} onClick={() => setTab(t.id)}
+            className={`px-3.5 py-2 rounded-lg border-none text-[13px] cursor-pointer font-body whitespace-nowrap transition-all ${
+              tab === t.id
+                ? 'bg-teal-700 text-white font-bold'
+                : 'text-sand-500 font-medium hover:bg-sand-200'
+            }`}
+          >{t.l}</button>
         ))}
       </div>
 
-      <div style={{ maxWidth: 640, margin: '0 auto', padding: '0 14px' }}>
+      <div className="max-w-[640px] mx-auto px-4">
 
         {/* Overview */}
         {tab === 'overview' && (
-          <div style={{ animation: 'fadeUp 0.3s ease' }}>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10, marginTop: 16 }}>
+          <div className="animate-fadeUp">
+            <div className="grid grid-cols-2 gap-2.5 mt-4">
               {cars.map((car, idx) => {
                 const p = car.pricing;
                 const price = p.asConfigured || p.basePrice;
                 return (
-                  <div key={car.slug} style={{
-                    background: `rgba(${idx === 0 ? '120,200,80' : '77,138,255'},0.06)`,
-                    border: `1px solid ${colors[idx]}30`,
-                    borderRadius: 14, padding: '14px 12px',
-                  }}>
-                    <div style={{ fontSize: 11, color: colors[idx], fontWeight: 700 }}>{car.brand} {car.model}</div>
-                    <div style={{ fontSize: 11, color: '#6878a0', marginBottom: 8 }}>{car.version}</div>
-                    <div style={{ fontSize: 11, color: '#505868' }}>
-                      <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 2 }}>
-                        <span>Katalogowa:</span><span style={{ color: '#8090a8' }}>{fmt(p.basePrice)}</span>
+                  <div key={car.slug} className={`${carBgs[idx]} border border-sand-300 rounded-2xl p-4`}>
+                    <div className={`text-xs ${carColors[idx]} font-bold`}>{car.brand} {car.model}</div>
+                    <div className="text-[11px] text-sand-500 mb-2.5">{car.version}</div>
+                    <div className="text-xs text-sand-500">
+                      <div className="flex justify-between mb-0.5">
+                        <span>Katalogowa:</span><span className="text-sand-600">{fmt(p.basePrice)}</span>
                       </div>
                     </div>
-                    <div style={{ borderTop: `1px solid ${colors[idx]}30`, paddingTop: 7, display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
-                      <span style={{ fontSize: 10, color: '#6878a0', fontWeight: 600 }}>FINALNA</span>
-                      <span style={{ fontSize: 19, fontWeight: 800 }}>{fmt(price)}</span>
+                    <div className="border-t border-sand-300 pt-2 mt-1 flex justify-between items-baseline">
+                      <span className="text-[10px] text-sand-500 font-bold font-mono uppercase">Finalna</span>
+                      <span className="text-xl font-extrabold text-sand-700">{fmt(price)}</span>
                     </div>
                   </div>
                 );
@@ -212,39 +199,31 @@ export default function Compare() {
               const diff = Math.abs(p1 - p2);
               const cheaper = p1 < p2 ? 0 : 1;
               return (
-                <div style={{
-                  marginTop: 14, padding: '12px 16px', borderRadius: 12, textAlign: 'center',
-                  background: `rgba(${cheaper === 0 ? '120,200,80' : '77,138,255'},0.07)`,
-                  border: `1px solid ${colors[cheaper]}20`,
-                }}>
-                  <div style={{ fontSize: 13, color: colors[cheaper], fontWeight: 700 }}>
+                <div className={`mt-3 py-3 px-4 rounded-xl text-center ${carBgs[cheaper]} border border-sand-300`}>
+                  <div className={`text-[13px] ${carColors[cheaper]} font-bold`}>
                     {cars[cheaper].brand} {cars[cheaper].model} tańszy o {fmt(diff)}
                   </div>
                 </div>
               );
             })()}
 
-            {/* Pros/Cons for each */}
+            {/* Pros/Cons */}
             {cars.map((car, idx) => (
-              <div key={car.slug} style={{
-                marginTop: 12, borderRadius: 12,
-                border: `1px solid ${colors[idx]}15`,
-                overflow: 'hidden',
-              }}>
-                <div style={{ padding: '10px 14px', borderBottom: `1px solid ${colors[idx]}10`, display: 'flex', justifyContent: 'space-between' }}>
-                  <span style={{ fontWeight: 700, color: colors[idx], fontSize: 13 }}>{car.brand} {car.model}</span>
-                  <span style={{ color: '#6878a0', fontSize: 12 }}>{fmt(car.pricing.asConfigured || car.pricing.basePrice)}</span>
+              <div key={car.slug} className="mt-3 rounded-xl border border-sand-300 overflow-hidden bg-white">
+                <div className={`px-3.5 py-2.5 border-b border-sand-200 flex justify-between ${carBgs[idx]}`}>
+                  <span className={`font-bold ${carColors[idx]} text-[13px]`}>{car.brand} {car.model}</span>
+                  <span className="text-sand-500 text-xs">{fmt(car.pricing.asConfigured || car.pricing.basePrice)}</span>
                 </div>
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr' }}>
+                <div className="grid grid-cols-2">
                   {[
-                    { items: car.analysis.pros, tc: '#78c850', lbl: 'Zalety', s: '✓' },
-                    { items: car.analysis.cons, tc: '#e05050', lbl: 'Wady', s: '✗' },
+                    { items: car.analysis.pros, tc: 'text-forest-600', lbl: 'Zalety', s: '✓' },
+                    { items: car.analysis.cons, tc: 'text-rose-600', lbl: 'Wady', s: '✗' },
                   ].map(({ items, tc, lbl, s }, pIdx) => (
-                    <div key={lbl} style={{ padding: '10px 12px', borderRight: pIdx === 0 ? '1px solid rgba(255,255,255,0.03)' : 'none' }}>
-                      <div style={{ fontSize: 10, textTransform: 'uppercase', letterSpacing: '0.1em', color: tc, fontWeight: 700, marginBottom: 6 }}>{lbl}</div>
+                    <div key={lbl} className={`p-3 ${pIdx === 0 ? 'border-r border-sand-200' : ''}`}>
+                      <div className={`text-[10px] uppercase tracking-widest ${tc} font-extrabold mb-1.5 font-mono`}>{lbl}</div>
                       {items.map((p, i) => (
-                        <div key={i} style={{ fontSize: 11, color: '#b0b8c8', padding: '2px 0', lineHeight: 1.35, display: 'flex', gap: 4 }}>
-                          <span style={{ color: tc, flexShrink: 0 }}>{s}</span>{p}
+                        <div key={i} className="text-[11px] text-sand-600 py-0.5 leading-snug flex gap-1">
+                          <span className={`${tc} shrink-0 font-bold`}>{s}</span>{p}
                         </div>
                       ))}
                     </div>
@@ -257,27 +236,21 @@ export default function Compare() {
 
         {/* Specs */}
         {tab === 'specs' && (
-          <div style={{ animation: 'fadeUp 0.3s ease' }}>
-            <div style={{
-              marginTop: 16, background: 'rgba(255,255,255,0.02)',
-              borderRadius: 14, border: '1px solid rgba(255,255,255,0.05)', overflow: 'hidden',
-            }}>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr 1fr', padding: '9px 14px', borderBottom: '1px solid rgba(255,255,255,0.08)', background: 'rgba(255,255,255,0.02)' }}>
-                <div style={{ textAlign: 'right', fontWeight: 800, fontSize: 11, color: colors[0] }}>{car1.brand}</div>
-                <div style={{ textAlign: 'center', fontSize: 10, color: '#3a4558' }}>PARAMETR</div>
-                <div style={{ textAlign: 'left', fontWeight: 800, fontSize: 11, color: colors[1] }}>{car2.brand}</div>
+          <div className="animate-fadeUp">
+            <div className="mt-4 bg-white rounded-2xl border border-sand-300 overflow-hidden shadow-sm">
+              <div className="grid grid-cols-[1fr_2fr_1fr] px-3.5 py-2.5 border-b border-sand-300 bg-sand-100">
+                <div className={`text-right font-extrabold text-[11px] font-mono ${carColors[0]}`}>{car1.brand}</div>
+                <div className="text-center text-[10px] text-sand-400 font-mono uppercase">Parametr</div>
+                <div className={`text-left font-extrabold text-[11px] font-mono ${carColors[1]}`}>{car2.brand}</div>
               </div>
               {SPEC_KEYS.map((s, i) => {
                 const v1 = s.k ? car1.specs[s.k] : fmt(car1.pricing.asConfigured || car1.pricing.basePrice);
                 const v2 = s.k ? car2.specs[s.k] : fmt(car2.pricing.asConfigured || car2.pricing.basePrice);
                 return (
-                  <div key={i} style={{
-                    display: 'grid', gridTemplateColumns: '1fr 2fr 1fr', padding: '8px 14px',
-                    borderBottom: '1px solid rgba(255,255,255,0.04)', fontSize: 13, alignItems: 'center',
-                  }}>
-                    <div style={{ textAlign: 'right', color: '#b0b8c8' }}>{v1}</div>
-                    <div style={{ textAlign: 'center', color: '#6878a0', fontSize: 11, textTransform: 'uppercase', letterSpacing: '0.04em', fontWeight: 600 }}>{s.l}</div>
-                    <div style={{ textAlign: 'left', color: '#b0b8c8' }}>{v2}</div>
+                  <div key={i} className={`grid grid-cols-[1fr_2fr_1fr] px-3.5 py-2 border-b border-sand-200 last:border-none text-[13px] items-center ${i % 2 === 1 ? 'bg-sand-100' : ''}`}>
+                    <div className="text-right text-sand-600 tabular-nums">{v1}</div>
+                    <div className="text-center text-sand-500 text-[11px] uppercase tracking-wide font-semibold">{s.l}</div>
+                    <div className="text-left text-sand-600 tabular-nums">{v2}</div>
                   </div>
                 );
               })}
@@ -287,45 +260,34 @@ export default function Compare() {
 
         {/* Equipment */}
         {tab === 'equip' && (
-          <div style={{ animation: 'fadeUp 0.3s ease' }}>
+          <div className="animate-fadeUp">
             {cars.map((car, idx) => (
-              <div key={car.slug} style={{
-                marginTop: 14, padding: '12px 14px', borderRadius: 12,
-                background: `rgba(${idx === 0 ? '120,200,80' : '77,138,255'},0.06)`,
-                border: `1px solid ${colors[idx]}20`,
-              }}>
-                <div style={{ fontSize: 10, fontWeight: 700, color: colors[idx], marginBottom: 6, textTransform: 'uppercase', letterSpacing: '0.1em' }}>
+              <div key={car.slug} className={`mt-3.5 p-3.5 rounded-xl ${carBgs[idx]} border border-sand-300`}>
+                <div className={`text-[10px] font-extrabold ${carColors[idx]} mb-2 uppercase tracking-widest font-mono`}>
                   Wyróżniki — {car.brand} {car.model}
                 </div>
-                <div style={{ display: 'flex', flexWrap: 'wrap' }}>
+                <div className="flex flex-wrap gap-1">
                   {car.equipment.highlights.map(t => (
-                    <span key={t} style={{
-                      display: 'inline-block', fontSize: 11, padding: '3px 9px', borderRadius: 6,
-                      margin: '2px 3px',
-                      background: `rgba(${idx === 0 ? '120,200,80' : '77,138,255'},0.12)`,
-                      color: idx === 0 ? '#a0d880' : '#7ab0ff',
-                      border: `1px solid ${colors[idx]}30`,
-                    }}>{t}</span>
+                    <span key={t} className={`text-[11px] px-2.5 py-1 rounded-md bg-white/70 ${carColors[idx]} border border-sand-300 font-semibold`}>
+                      {t}
+                    </span>
                   ))}
                 </div>
               </div>
             ))}
 
-            {/* Common equipment */}
             {(() => {
               const set1 = new Set(car1.equipment.standard);
               const common = car2.equipment.standard.filter(e => set1.has(e));
               if (common.length === 0) return null;
               return (
-                <div style={{ marginTop: 10, padding: '12px 14px', borderRadius: 12, background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.05)' }}>
-                  <div style={{ fontSize: 10, fontWeight: 700, color: '#6878a0', marginBottom: 6, textTransform: 'uppercase', letterSpacing: '0.1em' }}>Wspólne</div>
-                  <div style={{ display: 'flex', flexWrap: 'wrap' }}>
+                <div className="mt-2.5 p-3.5 rounded-xl bg-white border border-sand-300">
+                  <div className="text-[10px] font-extrabold text-sand-400 mb-2 uppercase tracking-widest font-mono">Wspólne</div>
+                  <div className="flex flex-wrap gap-1">
                     {common.map(t => (
-                      <span key={t} style={{
-                        display: 'inline-block', fontSize: 11, padding: '3px 9px', borderRadius: 6,
-                        margin: '2px 3px', background: 'rgba(255,255,255,0.04)', color: '#8090a8',
-                        border: '1px solid rgba(255,255,255,0.06)',
-                      }}>{t}</span>
+                      <span key={t} className="text-[11px] px-2.5 py-1 rounded-md bg-sand-100 text-sand-600 border border-sand-200 font-medium">
+                        {t}
+                      </span>
                     ))}
                   </div>
                 </div>
@@ -336,7 +298,7 @@ export default function Compare() {
 
         {/* Leasing */}
         {tab === 'leasing' && (
-          <div style={{ animation: 'fadeUp 0.3s ease', marginTop: 16, display: 'flex', flexDirection: 'column', gap: 12 }}>
+          <div className="animate-fadeUp mt-4 flex flex-col gap-3">
             {cars.map((car, idx) => (
               <LeasingCalc
                 key={car.slug}
@@ -344,7 +306,7 @@ export default function Compare() {
                 model={car.model}
                 version={car.version}
                 grossPrice={car.pricing.asConfigured || car.pricing.basePrice}
-                color={colors[idx]}
+                color={carColorHex[idx]}
               />
             ))}
           </div>
@@ -352,28 +314,24 @@ export default function Compare() {
 
         {/* Decide */}
         {tab === 'decide' && (
-          <div style={{ animation: 'fadeUp 0.3s ease' }}>
-            <div style={{ textAlign: 'center', padding: '14px 0 4px', fontSize: 13, color: '#6878a0' }}>Ustaw priorytety</div>
-            <div style={{
-              background: 'rgba(255,255,255,0.02)', borderRadius: 14,
-              border: '1px solid rgba(255,255,255,0.05)', padding: '12px 16px', marginTop: 8,
-            }}>
+          <div className="animate-fadeUp">
+            <div className="text-center pt-4 pb-1.5 text-sm text-sand-500">Ustaw priorytety</div>
+            <div className="bg-white rounded-2xl border border-sand-300 px-4 py-4 mt-2 shadow-sm">
               {CRITERIA.map(c => (
-                <div key={c.id} style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '5px 0' }}>
-                  <span style={{ fontSize: 17, width: 24, textAlign: 'center' }}>{c.icon}</span>
-                  <div style={{ flex: 1 }}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 2, fontSize: 12, color: '#c0c8d8' }}>
-                      <span>{c.label}</span>
-                      <span style={{ color: '#505868', fontSize: 11 }}>
+                <div key={c.id} className="flex items-center gap-2.5 py-1.5">
+                  <span className="text-[17px] w-6 text-center">{c.icon}</span>
+                  <div className="flex-1">
+                    <div className="flex justify-between mb-0.5 text-[13px] text-sand-600">
+                      <span className="font-semibold">{c.label}</span>
+                      <span className="text-sand-400 text-[11px] font-mono">
                         {weights[c.id] <= 2 ? 'mało' : weights[c.id] <= 5 ? 'ważne' : weights[c.id] <= 8 ? 'bardzo' : 'kluczowe'}
                       </span>
                     </div>
                     <input type="range" min={1} max={10} value={weights[c.id]}
                       onChange={e => setWeights(w => ({ ...w, [c.id]: +e.target.value }))}
+                      className="w-full"
                       style={{
-                        width: '100%', height: 5, appearance: 'none',
-                        background: `linear-gradient(to right, #4d8aff ${(weights[c.id] - 1) / 9 * 100}%, #2a3040 ${(weights[c.id] - 1) / 9 * 100}%)`,
-                        borderRadius: 3, outline: 'none', cursor: 'pointer',
+                        background: `linear-gradient(to right, var(--color-teal-700) ${(weights[c.id] - 1) / 9 * 100}%, var(--color-sand-200) ${(weights[c.id] - 1) / 9 * 100}%)`,
                       }}
                     />
                   </div>
@@ -382,33 +340,31 @@ export default function Compare() {
             </div>
 
             {/* Scores */}
-            <div style={{ marginTop: 14, display: 'flex', flexDirection: 'column', gap: 8 }}>
+            <div className="mt-3.5 flex flex-col gap-2">
               {[0, 1].map(idx => {
                 const r = idx === 0 ? s1 : s2;
                 const car = cars[idx];
                 const isW = winner === idx;
                 return (
-                  <div key={car.slug} style={{
-                    padding: '12px 16px',
-                    background: isW ? `linear-gradient(135deg, ${colors[idx]}22, ${colors[idx]}14)` : 'rgba(255,255,255,0.02)',
-                    borderRadius: 12,
-                    border: isW ? `2px solid ${colors[idx]}66` : '2px solid transparent',
-                  }}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 5 }}>
+                  <div key={car.slug} className={`px-4 py-3.5 rounded-xl ${isW ? carBgs[idx] + ' border-2' : 'bg-white border border-sand-300'}`}
+                    style={isW ? { borderColor: carColorHex[idx] } : undefined}
+                  >
+                    <div className="flex justify-between items-baseline mb-1.5">
                       <div>
-                        <span style={{ fontWeight: 800, color: colors[idx], fontSize: 14 }}>{car.brand}</span>
-                        <span style={{ color: '#c0c8d8', fontSize: 13, marginLeft: 4 }}>{car.model}</span>
+                        <span className={`font-extrabold text-sm ${carColors[idx]}`}>{car.brand}</span>
+                        <span className="text-sand-600 text-[13px] ml-1">{car.model}</span>
                       </div>
-                      <div style={{ fontSize: 19, fontWeight: 800, color: isW ? colors[idx] : '#505868' }}>
-                        {r.t.toFixed(1)}<span style={{ fontSize: 11, fontWeight: 400, color: '#505868' }}> pkt</span>
+                      <div className="text-xl font-extrabold" style={{ color: isW ? carColorHex[idx] : 'var(--color-sand-400)' }}>
+                        {r.t.toFixed(1)}<span className="text-[11px] font-normal text-sand-400"> pkt</span>
                       </div>
                     </div>
-                    <div style={{ height: 6, borderRadius: 3, background: '#1a2030', overflow: 'hidden' }}>
-                      <div style={{
-                        width: `${r.t / r.m * 100}%`, height: '100%', borderRadius: 3,
-                        background: isW ? `linear-gradient(90deg, ${colors[idx]}, ${colors[idx]}aa)` : `${colors[idx]}55`,
-                        transition: 'width 0.5s ease',
-                      }} />
+                    <div className="h-1.5 rounded-sm bg-sand-200 overflow-hidden">
+                      <div className="h-full rounded-sm transition-[width] duration-500 ease-out"
+                        style={{
+                          width: `${r.t / r.m * 100}%`,
+                          background: isW ? carColorHex[idx] : 'var(--color-sand-400)',
+                        }}
+                      />
                     </div>
                   </div>
                 );
@@ -416,23 +372,21 @@ export default function Compare() {
             </div>
 
             {/* Winner */}
-            <div style={{
-              marginTop: 14, padding: '18px', borderRadius: 14, textAlign: 'center',
-              background: winner === -1 ? 'rgba(255,255,255,0.03)' : `linear-gradient(135deg, ${colors[winner === -1 ? 0 : winner]}15, ${colors[winner === -1 ? 0 : winner]}10)`,
-              border: `1px solid ${winner === -1 ? 'rgba(255,255,255,0.1)' : colors[winner] + '30'}`,
-            }}>
+            <div className={`mt-3.5 py-5 px-4 rounded-2xl text-center border-2 ${winner === -1 ? 'bg-white border-sand-300' : carBgs[winner === -1 ? 0 : winner]}`}
+              style={winner !== -1 ? { borderColor: carColorHex[winner] } : undefined}
+            >
               {winner === -1 ? (
                 <>
-                  <div style={{ fontSize: 26 }}>⚖️</div>
-                  <div style={{ fontWeight: 800, fontSize: 16 }}>Remis!</div>
+                  <div className="text-3xl">⚖️</div>
+                  <div className="font-extrabold text-lg text-sand-700">Remis!</div>
                 </>
               ) : (
                 <>
-                  <div style={{ fontSize: 26 }}>🏆</div>
-                  <div style={{ fontWeight: 800, fontSize: 16, color: colors[winner] }}>
-                    {cars[winner].brand} {cars[winner].model}
+                  <div className="text-3xl">🏆</div>
+                  <div className={`font-display text-xl ${carColors[winner]}`}>
+                    {cars[winner].brand} <span className="italic">{cars[winner].model}</span>
                   </div>
-                  <div style={{ fontSize: 12, color: '#6878a0', marginTop: 3 }}>
+                  <div className="text-xs text-sand-500 mt-1">
                     +{Math.abs(s1.t - s2.t).toFixed(1)} pkt przewagi
                   </div>
                 </>
@@ -440,22 +394,16 @@ export default function Compare() {
             </div>
 
             {/* Per-criterion breakdown */}
-            <div style={{
-              marginTop: 14, background: 'rgba(255,255,255,0.02)', borderRadius: 12,
-              border: '1px solid rgba(255,255,255,0.05)', padding: '12px 14px',
-            }}>
-              {CRITERIA.map(c => {
+            <div className="mt-3.5 bg-white rounded-xl border border-sand-300 px-3.5 py-3 shadow-sm">
+              {CRITERIA.map((c, i) => {
                 const ks = (scores.car1 as Record<string, number>)[c.id] * weights[c.id];
                 const ts = (scores.car2 as Record<string, number>)[c.id] * weights[c.id];
                 const cw = ks > ts ? 0 : ks < ts ? 1 : -1;
                 return (
-                  <div key={c.id} style={{
-                    display: 'grid', gridTemplateColumns: '50px 1fr 50px', alignItems: 'center',
-                    padding: '5px 0', borderBottom: '1px solid rgba(255,255,255,0.03)', fontSize: 12,
-                  }}>
-                    <div style={{ textAlign: 'right', fontWeight: cw === 0 ? 700 : 400, color: cw === 0 ? colors[0] : '#505868' }}>{ks.toFixed(1)}</div>
-                    <div style={{ textAlign: 'center', color: '#6878a0', fontSize: 11 }}>{c.icon} {c.label}</div>
-                    <div style={{ textAlign: 'left', fontWeight: cw === 1 ? 700 : 400, color: cw === 1 ? colors[1] : '#505868' }}>{ts.toFixed(1)}</div>
+                  <div key={c.id} className={`grid grid-cols-[50px_1fr_50px] items-center py-1.5 text-xs ${i < CRITERIA.length - 1 ? 'border-b border-sand-200' : ''}`}>
+                    <div className={`text-right tabular-nums ${cw === 0 ? carColors[0] + ' font-extrabold' : 'text-sand-400'}`}>{ks.toFixed(1)}</div>
+                    <div className="text-center text-sand-500 text-xs">{c.icon} {c.label}</div>
+                    <div className={`text-left tabular-nums ${cw === 1 ? carColors[1] + ' font-extrabold' : 'text-sand-400'}`}>{ts.toFixed(1)}</div>
                   </div>
                 );
               })}
@@ -464,14 +412,10 @@ export default function Compare() {
         )}
 
         {/* Share */}
-        <div style={{ marginTop: 24, textAlign: 'center' }}>
+        <div className="mt-7 text-center">
           <button
             onClick={() => navigator.clipboard.writeText(window.location.href)}
-            style={{
-              background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.1)',
-              borderRadius: 10, color: '#6878a0', fontSize: 12, padding: '8px 20px',
-              cursor: 'pointer', fontFamily: 'inherit',
-            }}
+            className="bg-white border border-sand-300 rounded-xl text-sand-500 text-xs px-6 py-2.5 cursor-pointer font-body font-semibold hover:border-teal-700 transition-colors"
           >
             Skopiuj link do porównania
           </button>
